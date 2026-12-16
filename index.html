@@ -92,6 +92,15 @@
       </div>
     </div>
 
+    <!-- Быстрые мобильные разделы (свайп-полоса под палец) -->
+    <nav class="mobile-quick-nav" id="mobileQuickNav" aria-label="Быстрые разделы">
+      <a href="#calculator" class="mqn-pill is-active">Ремонт</a>
+      <a href="#tradein" class="mqn-pill">Б/У и Trade-In</a>
+      <a href="#parts" class="mqn-pill">Запчасти</a>
+      <a href="#reviews" class="mqn-pill">Отзывы и карта</a>
+      <a href="devices.html" class="mqn-pill">Другие телефоны</a>
+    </nav>
+
     <!-- Мобильное меню -->
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <div class="container mobile-menu-inner">
@@ -375,7 +384,7 @@
             </div>
 
             <!-- Шаг 2: Выбор услуг (мультивыбор) -->
-            <div class="calc-card spotlight-card reveal">
+            <div class="calc-card spotlight-card">
               <div class="calc-step-head calc-step-head-split">
                 <div class="calc-step-head-left">
                   <span class="step-num">02</span>
@@ -398,6 +407,15 @@
                   />
                 </div>
               </div>
+
+              <!-- Мобильный переключатель интерактивной схемы iPhone -->
+              <button type="button" class="xray-mobile-toggle" id="xrayMobileToggle" aria-expanded="false">
+                <span class="xray-toggle-left">
+                  <span class="pulse-dot pulse-dot-sm" aria-hidden="true"></span>
+                  <span>Интерактивная схема iPhone (нажать на зону)</span>
+                </span>
+                <span class="xray-toggle-chevron" aria-hidden="true">▾</span>
+              </button>
 
               <!-- Интерактивная рентген-схема iPhone + быстрый подбор по симптому -->
               <div class="xray-panel" id="iphoneXrayWrap">
@@ -456,11 +474,14 @@
 
               <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Категории услуг"></div>
               <div class="services-grid" id="servicesGrid"></div>
+              <button type="button" class="btn btn-glass btn-full services-more-btn" id="toggleAllServicesBtn" hidden>
+                Показать все услуги
+              </button>
             </div>
           </div>
 
           <!-- Правая липкая панель просчёта -->
-          <aside class="calc-summary-col reveal">
+          <aside class="calc-summary-col">
             <div class="summary-card spotlight-card" id="summaryCard">
               <div class="summary-top">
                 <div>
@@ -611,8 +632,9 @@
         </div>
 
         <!-- Панель 1: Подбор проверенных Б/У и новых iPhone -->
-        <div id="tradeCatalogPanel" class="reveal">
+        <div id="tradeCatalogPanel">
           <div class="category-tabs preowned-filters" id="preownedFilters" role="tablist" aria-label="Фильтр линеек iPhone"></div>
+          <div class="mobile-swipe-hint">Листайте карточки вбок ↔</div>
           <div class="preowned-grid" id="preownedGrid"></div>
         </div>
 
@@ -690,6 +712,7 @@
           </p>
         </div>
 
+        <div class="mobile-swipe-hint">Листайте этапы вбок ↔</div>
         <div class="process-grid">
           <div class="process-step spotlight-card reveal">
             <div class="process-num">01</div>
@@ -742,6 +765,7 @@
           </p>
         </div>
 
+        <div class="mobile-swipe-hint">Листайте гарантии вбок ↔</div>
         <div class="fear-grid">
           <article class="fear-card spotlight-card reveal">
             <span class="fear-tag">Принцип 01 &bull; Прозрачность</span>
@@ -1012,7 +1036,12 @@
           </p>
         </div>
 
-        <div class="yandex-live-grid reveal">
+        <div class="yandex-mobile-tabs" id="yandexMobileTabs" role="tablist" aria-label="Переключение отзывов и карты">
+          <button type="button" class="ymt-tab is-active" role="tab" aria-selected="true" data-ymt="reviews">Живые отзывы</button>
+          <button type="button" class="ymt-tab" role="tab" aria-selected="false" data-ymt="map">Карта проезда</button>
+        </div>
+
+        <div class="yandex-live-grid">
           <!-- Живой виджет отзывов Яндекс Карт -->
           <div class="yandex-widget-frame spotlight-card">
             <div class="yandex-widget-head">
@@ -1059,6 +1088,9 @@
               </a>
             </div>
             <div class="yandex-map-wrap">
+              <button type="button" class="map-touch-shield" id="mapTouchShield">
+                <span>Нажмите, чтобы двигать карту</span>
+              </button>
               <iframe
                 id="yandexMapIframe"
                 class="yandex-map-iframe"

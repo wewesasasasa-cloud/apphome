@@ -15,6 +15,7 @@
     brandId: brandsByType[types[0].id][0].id,
     modelText: "",
     searchQuery: "",
+    showAllServicesMobile: false,
     selectedServices: new Set(["dev-display"]),
     clientName: "",
     clientComment: ""
@@ -232,12 +233,33 @@
       (s) => !q || s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q)
     );
 
+    const toggleMoreBtn = $("#toggleAllDevServicesBtn");
     if (filtered.length === 0) {
+      if (toggleMoreBtn) toggleMoreBtn.hidden = true;
       grid.innerHTML = `<div class="services-empty">По запросу «${escapeHtml(state.searchQuery)}» услуги не найдены.</div>`;
       return;
     }
 
-    grid.innerHTML = filtered
+    const isMobileView = window.innerWidth <= 820;
+    const canCollapse = isMobileView && !q && filtered.length > 6;
+    let visibleList = filtered;
+    if (canCollapse && !state.showAllServicesMobile) {
+      visibleList = filtered.filter((s, idx) => idx < 6 || state.selectedServices.has(s.id));
+    }
+
+    if (toggleMoreBtn) {
+      if (canCollapse) {
+        const hiddenCount = filtered.length - visibleList.length;
+        toggleMoreBtn.hidden = false;
+        toggleMoreBtn.textContent = state.showAllServicesMobile
+          ? "Свернуть список услуг ↑"
+          : `Показать все услуги (ещё ${hiddenCount}) ↓`;
+      } else {
+        toggleMoreBtn.hidden = true;
+      }
+    }
+
+    grid.innerHTML = visibleList
       .map((service) => {
         const isSelected = state.selectedServices.has(service.id);
         const priceInfo = getDevServicePriceInfo(service);
@@ -462,12 +484,34 @@
 
     const progressEl = $("#scrollProgress");
     const headerEl = $("#siteHeader");
+    $$(".hero-offer-card, .calc-card, .summary-card, .brands-group-card").forEach((el) =>
+      el.classList.add("scroll-sheen-card")
+    );
+
+    let tickingScroll = false;
     const onScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-      if (progressEl) progressEl.style.width = `${percent}%`;
-      if (headerEl) headerEl.classList.toggle("is-scrolled", scrollTop > 20);
+      if (tickingScroll) return;
+      tickingScroll = true;
+      requestAnimationFrame(() => {
+        const scrollTop = window.scrollY;
+        const vh = window.innerHeight || 800;
+        const docHeight = document.documentElement.scrollHeight - vh;
+        const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        if (progressEl) progressEl.style.width = `${percent}%`;
+        if (headerEl) headerEl.classList.toggle("is-scrolled", scrollTop > 20);
+
+        if (window.innerWidth <= 820) {
+          $$(".scroll-sheen-card").forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > vh) return;
+            const progress = 1 - (rect.top + rect.height * 0.3) / (vh + rect.height * 0.4);
+            const clamped = Math.max(0, Math.min(1, progress));
+            const sheenX = -75 + clamped * 225;
+            card.style.setProperty("--sheen-x", `${sheenX.toFixed(1)}%`);
+          });
+        }
+        tickingScroll = false;
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -483,7 +527,7 @@
             }
           });
         },
-        { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+        { threshold: 0.01, rootMargin: "0px 0px -12px 0px" }
       );
       revealEls.forEach((el) => observer.observe(el));
     } else {
@@ -492,11 +536,16 @@
   }
 
   function initTouchRipples() {
-    const selector = ".btn, .service-item, .hero-quick-row, .model-btn, .device-type-btn";
+    const selector = ".btn, .service-item, .hero-quick-row, .model-btn, .device-type-btn, .mqn-pill";
     document.addEventListener("pointerdown", (e) => {
       const target = e.target.closest(selector);
       if (!target) return;
       target.classList.add("touch-ripple-host");
+      target.classList.remove("tap-pop");
+      void target.offsetWidth;
+      target.classList.add("tap-pop");
+      target.addEventListener("animationend", () => target.classList.remove("tap-pop"), { once: true });
+
       const rect = target.getBoundingClientRect();
       const size = Math.max(rect.width, rect.height);
       const ripple = document.createElement("span");
@@ -584,6 +633,14 @@
     if (searchInput) {
       searchInput.addEventListener("input", (e) => {
         state.searchQuery = e.target.value;
+        renderServices();
+      });
+    }
+
+    const toggleDevMoreBtn = $("#toggleAllDevServicesBtn");
+    if (toggleDevMoreBtn) {
+      toggleDevMoreBtn.addEventListener("click", () => {
+        state.showAllServicesMobile = !state.showAllServicesMobile;
         renderServices();
       });
     }

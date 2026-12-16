@@ -73,6 +73,15 @@
       </div>
     </div>
 
+    <!-- Быстрые мобильные разделы -->
+    <nav class="mobile-quick-nav" id="mobileQuickNav" aria-label="Быстрые разделы">
+      <a href="#builder" class="mqn-pill is-active">Подбор ремонта</a>
+      <a href="#brands" class="mqn-pill">Бренды</a>
+      <a href="index.html" class="mqn-pill">Ремонт iPhone</a>
+      <a href="index.html#tradein" class="mqn-pill">Б/У и Trade-In</a>
+      <a href="#contacts" class="mqn-pill">Контакты</a>
+    </nav>
+
     <!-- Мобильное меню -->
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <div class="container mobile-menu-inner">
@@ -276,7 +285,7 @@
             </div>
 
             <!-- Шаг 2: Выбор услуг (мультивыбор) -->
-            <div class="calc-card spotlight-card reveal">
+            <div class="calc-card spotlight-card">
               <div class="calc-step-head calc-step-head-split">
                 <div class="calc-step-head-left">
                   <span class="step-num">02</span>
@@ -301,11 +310,14 @@
               </div>
 
               <div class="services-grid" id="deviceServicesGrid"></div>
+              <button type="button" class="btn btn-glass btn-full services-more-btn" id="toggleAllDevServicesBtn" hidden>
+                Показать все услуги
+              </button>
             </div>
           </div>
 
           <!-- Правая липкая панель заявки -->
-          <aside class="calc-summary-col reveal">
+          <aside class="calc-summary-col">
             <div class="summary-card spotlight-card">
               <div class="summary-top">
                 <div>

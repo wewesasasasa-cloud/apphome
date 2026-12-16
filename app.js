@@ -29,6 +29,7 @@
     customModel: "",
     category: "all",
     searchQuery: "",
+    showAllServicesMobile: false,
     selectedServices: new Set(),
     otherDevice: "",
     otherIssue: "",
@@ -311,12 +312,34 @@
       return matchCat && matchQuery;
     });
 
+    const toggleMoreBtn = $("#toggleAllServicesBtn");
     if (filtered.length === 0) {
+      if (toggleMoreBtn) toggleMoreBtn.hidden = true;
       container.innerHTML = `<div class="services-empty">По запросу «${escapeHtml(state.searchQuery)}» услуги не найдены. Попробуйте очистить поиск.</div>`;
       return;
     }
 
-    container.innerHTML = filtered
+    const isMobileView = window.innerWidth <= 820;
+    const canCollapse = isMobileView && state.category === "all" && !query && filtered.length > 6;
+    let visibleList = filtered;
+
+    if (canCollapse && !state.showAllServicesMobile) {
+      visibleList = filtered.filter((srv, idx) => idx < 6 || state.selectedServices.has(srv.id));
+    }
+
+    if (toggleMoreBtn) {
+      if (canCollapse) {
+        const hiddenCount = filtered.length - visibleList.length;
+        toggleMoreBtn.hidden = false;
+        toggleMoreBtn.textContent = state.showAllServicesMobile
+          ? "Свернуть список услуг ↑"
+          : `Показать все услуги (ещё ${hiddenCount}) ↓`;
+      } else {
+        toggleMoreBtn.hidden = true;
+      }
+    }
+
+    container.innerHTML = visibleList
       .map((service) => {
         const isSelected = state.selectedServices.has(service.id);
         const priceInfo = getServicePriceInfo(service, state.series, modelObj);
@@ -480,8 +503,8 @@
       (row) => `
       <tr>
         <td>${row.parameter}</td>
-        <td>${row.original}</td>
-        <td>${row.analog}</td>
+        <td data-label="Оригинал">${row.original}</td>
+        <td data-label="Аналог OLED">${row.analog}</td>
       </tr>
     `
     ).join("");
@@ -649,17 +672,26 @@
       });
     }
 
-    // 3. Индикатор прокрутки, шапка и мягкий скролл-параллакс фона
+    // 3. Индикатор прокрутки, шапка, параллакс, мобильный скролл-блик стекла и ScrollSpy
     const progressEl = $("#scrollProgress");
     const headerEl = $("#siteHeader");
     const auroras = $$(".aurora");
+    const sheenSelector = ".hero-offer-card, .calc-card, .summary-card, .preowned-card, .part-card, .bento-card:not(.bento-visual), .fear-card, .process-step";
+    $$(`${sheenSelector}`).forEach((el) => el.classList.add("scroll-sheen-card"));
+
+    const quickNavPills = $$("#mobileQuickNav .mqn-pill[href^='#']");
+    const trackedSections = quickNavPills
+      .map((pill) => ({ pill, sec: $(pill.getAttribute("href")) }))
+      .filter((item) => item.sec);
+
     let tickingScroll = false;
     const onScroll = () => {
       if (tickingScroll) return;
       tickingScroll = true;
       requestAnimationFrame(() => {
         const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const vh = window.innerHeight || 800;
+        const docHeight = document.documentElement.scrollHeight - vh;
         const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
         if (progressEl) progressEl.style.width = `${percent}%`;
         if (headerEl) headerEl.classList.toggle("is-scrolled", scrollTop > 20);
@@ -667,13 +699,35 @@
           auroras[0].style.marginTop = `${scrollTop * 0.08}px`;
           auroras[1].style.marginTop = `${-scrollTop * 0.06}px`;
         }
+
+        // Скролл-блик жидкого стекла для карточек в области экрана (особенно заметно на телефоне!)
+        if (window.innerWidth <= 820) {
+          $$(".scroll-sheen-card").forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > vh) return;
+            const progress = 1 - (rect.top + rect.height * 0.3) / (vh + rect.height * 0.4);
+            const clamped = Math.max(0, Math.min(1, progress));
+            const sheenX = -75 + clamped * 225;
+            card.style.setProperty("--sheen-x", `${sheenX.toFixed(1)}%`);
+          });
+
+          if (trackedSections.length > 0) {
+            let activePill = trackedSections[0].pill;
+            trackedSections.forEach(({ pill, sec }) => {
+              if (sec.getBoundingClientRect().top <= 160) {
+                activePill = pill;
+              }
+            });
+            quickNavPills.forEach((p) => p.classList.toggle("is-active", p === activePill));
+          }
+        }
         tickingScroll = false;
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // 4. Reveal-анимации при появлении в области видимости
+    // 4. Мгновенные упругие Reveal-анимации (без задержек на длинных секциях)
     const revealEls = $$(".reveal");
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
@@ -685,7 +739,7 @@
             }
           });
         },
-        { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+        { threshold: 0.01, rootMargin: "0px 0px -12px 0px" }
       );
       revealEls.forEach((el) => observer.observe(el));
     } else {
@@ -697,11 +751,16 @@
   // LIQUID TOUCH RIPPLE (ВОЛНА ОТ КАСАНИЯ ПАЛЬЦЕМ / КЛИКА)
   // ==========================================================================
   function initTouchRipples() {
-    const selector = ".btn, .service-item, .hero-quick-row, .model-btn, .series-pill, .symptom-chip, .story-bubble, .storage-pill, .eval-pill, .category-tab, .xray-hotspot";
+    const selector = ".btn, .service-item, .hero-quick-row, .model-btn, .series-pill, .symptom-chip, .story-bubble, .storage-pill, .eval-pill, .category-tab, .xray-hotspot, .mqn-pill, .ymt-tab, .xray-mobile-toggle";
     document.addEventListener("pointerdown", (e) => {
       const target = e.target.closest(selector);
       if (!target) return;
       target.classList.add("touch-ripple-host");
+      target.classList.remove("tap-pop");
+      void target.offsetWidth;
+      target.classList.add("tap-pop");
+      target.addEventListener("animationend", () => target.classList.remove("tap-pop"), { once: true });
+
       const rect = target.getBoundingClientRect();
       const size = Math.max(rect.width, rect.height);
       const ripple = document.createElement("span");
@@ -882,6 +941,10 @@
           const sec = $("#tradein");
           if (sec) sec.scrollIntoView({ behavior: "smooth" });
           return;
+        }
+        if (targetSel === "#reviews" && STORIES[activeIdx] && STORIES[activeIdx].id === "location") {
+          const mapTab = $("[data-ymt='map']");
+          if (mapTab) mapTab.click();
         }
         const targetEl = targetSel ? $(targetSel) : null;
         if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
@@ -1166,6 +1229,71 @@
         if (commentInput) commentInput.value = pref;
         openModal();
       });
+    });
+  }
+
+  // ==========================================================================
+  // МОБИЛЬНЫЕ УЛУЧШЕНИЯ (СХЕМА, СПИСОК УСЛУГ, КАРТА/ОТЗЫВЫ БЕЗ ЗАЛИПАНИЯ)
+  // ==========================================================================
+  function initMobileEnhancements() {
+    const xrayToggle = $("#xrayMobileToggle");
+    const xrayWrap = $("#iphoneXrayWrap");
+    if (xrayToggle && xrayWrap) {
+      xrayToggle.addEventListener("click", () => {
+        const open = xrayWrap.classList.toggle("is-xray-open");
+        xrayToggle.setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    const toggleMoreBtn = $("#toggleAllServicesBtn");
+    if (toggleMoreBtn) {
+      toggleMoreBtn.addEventListener("click", () => {
+        state.showAllServicesMobile = !state.showAllServicesMobile;
+        renderServices();
+      });
+    }
+
+    const ymtContainer = $("#yandexMobileTabs");
+    const reviewsFrame = $(".yandex-widget-frame");
+    const mapCard = $(".yandex-map-card");
+    const mapShield = $("#mapTouchShield");
+
+    if (mapCard) {
+      mapCard.classList.add("is-mobile-hidden");
+    }
+
+    if (ymtContainer && reviewsFrame && mapCard) {
+      ymtContainer.addEventListener("click", (e) => {
+        const tab = e.target.closest("[data-ymt]");
+        if (!tab) return;
+        const mode = tab.getAttribute("data-ymt");
+        const isMap = mode === "map";
+        $$(".ymt-tab", ymtContainer).forEach((btn) => {
+          const active = btn === tab;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        reviewsFrame.classList.toggle("is-mobile-hidden", isMap);
+        mapCard.classList.toggle("is-mobile-hidden", !isMap);
+        if (!isMap && mapShield) {
+          mapShield.classList.remove("is-unlocked");
+        }
+      });
+    }
+
+    if (mapShield) {
+      mapShield.addEventListener("click", () => {
+        mapShield.classList.add("is-unlocked");
+      });
+    }
+
+    let lastIsMobile = window.innerWidth <= 820;
+    window.addEventListener("resize", () => {
+      const nowMobile = window.innerWidth <= 820;
+      if (nowMobile !== lastIsMobile) {
+        lastIsMobile = nowMobile;
+        renderServices();
+      }
     });
   }
 
@@ -1538,5 +1666,6 @@
   initXrayBlueprint();
   initTradeInSection();
   initBeforeAfterAndParts();
+  initMobileEnhancements();
   initPremiumEffects();
 })();
