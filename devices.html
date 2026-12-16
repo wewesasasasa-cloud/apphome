@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AppHome — Ремонт смартфонов и планшетов</title>
+  <meta
+    name="description"
+    content="AppHome — ремонт смартфонов Android (Samsung, Xiaomi, Pixel, Honor, OnePlus) и планшетов (iPad, Galaxy Tab, Xiaomi Pad, MatePad). Цена договорная — соберите заявку и перейдите в Telegram или ВКонтакте."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Индикатор прогресса прокрутки -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Премиальные фоновые слои -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <!-- Навигация -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="AppHome — на главную">
+        <span class="brand-mark">
+          <img src="assets/logo.jpg" alt="AppHome" class="brand-logo-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-config="brandName">AppHome</span>
+          <span class="brand-sub">Phones &amp; Tablets</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="index.html">iPhone</a>
+        <a href="devices.html" class="is-active">Телефоны и планшеты</a>
+        <a href="index.html#tradein">Б/У и Trade-In</a>
+        <a href="#builder">Подбор ремонта</a>
+        <a href="#brands">Бренды</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-glass btn-sm" id="headerChatBtn">
+          <span>Написать мастеру</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="burger-btn"
+          id="burgerBtn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="container mobile-menu-inner">
+        <a href="index.html" class="mobile-link">Ремонт iPhone</a>
+        <a href="devices.html" class="mobile-link is-active">Телефоны и планшеты</a>
+        <a href="index.html#tradein" class="mobile-link">Б/У iPhone и Trade-In</a>
+        <a href="#builder" class="mobile-link">Подбор ремонта</a>
+        <a href="#brands" class="mobile-link">Бренды</a>
+        <a href="#faq" class="mobile-link">Частые вопросы</a>
+        <a href="#contacts" class="mobile-link">Контакты</a>
+        <button type="button" class="btn btn-primary mobile-cta" id="mobileChatBtn">
+          Открыть заявку и чат
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO-СЕКЦИЯ -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="pill-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Смартфоны Android &amp; Планшеты &bull; Цена договорная</span>
+          </div>
+
+          <h1 class="hero-title">
+            Ремонт <span class="text-gradient">телефонов и планшетов</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Восстанавливаем смартфоны <strong>Samsung, Xiaomi, Google Pixel, Honor, OnePlus</strong> и планшеты
+            <strong>iPad, Galaxy Tab, Xiaomi Pad, MatePad</strong>. Отметьте нужные работы — и в один клик перейдите в чат
+            <strong>Telegram</strong> или <strong>ВКонтакте</strong> с готовым описанием.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#builder" class="btn btn-primary btn-lg btn-shimmer">
+              <span>Подобрать услуги</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="index.html" class="btn btn-glass btn-lg">
+              Калькулятор iPhone
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <div class="metric-value">0 ₽</div>
+              <div class="metric-label">Диагностика устройства</div>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <div class="metric-value">Договорная</div>
+              <div class="metric-label">Точная оценка под модель</div>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <div class="metric-value">Оригинал / Аналог</div>
+              <div class="metric-label">Выбор запчастей в чате</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="hero-offer-card spotlight-card">
+            <div class="hero-mini-banner">
+              <img
+                src="assets/devices-hero.jpg"
+                onerror="this.onerror=null; this.src='assets/workshop-macro.jpg';"
+                alt="Ремонт смартфонов и планшетов в AppHome"
+                class="hero-mini-img"
+                loading="eager"
+              />
+              <div class="hero-mini-overlay">
+                <span class="hero-mini-badge">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  Android-смартфоны &amp; Планшеты
+                </span>
+                <div class="hero-mini-address">
+                  <span data-config="city">Владимир</span>, <span data-config="address">ул. Гагарина, 6, этаж 1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-quick-body">
+              <div class="hero-quick-head">
+                <span class="hero-quick-title">Популярные работы</span>
+                <span class="hero-quick-note">За работу &bull; без детали</span>
+              </div>
+
+              <div class="hero-quick-list">
+                <button type="button" class="hero-quick-row" data-quick-dev-service="dev-display">
+                  <span class="hqr-name">Замена экрана / дисплея</span>
+                  <span class="hqr-right">
+                    <span class="hqr-price">от 1 000 ₽</span>
+                    <span class="hqr-arrow" aria-hidden="true">→</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-quick-row" data-quick-dev-service="dev-battery">
+                  <span class="hqr-name">Замена аккумулятора</span>
+                  <span class="hqr-right">
+                    <span class="hqr-price">от 590 ₽</span>
+                    <span class="hqr-arrow" aria-hidden="true">→</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-quick-row" data-quick-dev-service="dev-back-cover">
+                  <span class="hqr-name">Замена корпуса / крышки</span>
+                  <span class="hqr-right">
+                    <span class="hqr-price">от 1 500 ₽</span>
+                    <span class="hqr-arrow" aria-hidden="true">→</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-quick-row" data-quick-dev-service="dev-speaker">
+                  <span class="hqr-name">Замена динамика</span>
+                  <span class="hqr-right">
+                    <span class="hqr-price">от 490 ₽</span>
+                    <span class="hqr-arrow" aria-hidden="true">→</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-quick-row" data-quick-dev-service="dev-microphone">
+                  <span class="hqr-name">Замена микрофона</span>
+                  <span class="hqr-right">
+                    <span class="hqr-price">от 490 ₽</span>
+                    <span class="hqr-arrow" aria-hidden="true">→</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="hero-quick-footer">
+                <button type="button" class="btn btn-tg btn-sm" id="heroDevTgBtn">
+                  <span>Узнать цену в Telegram</span>
+                </button>
+                <button type="button" class="btn btn-vk btn-sm" id="heroDevVkBtn">
+                  <span>В ВКонтакте</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОНСТРУКТОР ЗАЯВКИ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ -->
+    <section class="section calculator-section" id="builder">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Индивидуальная оценка</span>
+          <h2 class="section-title">Соберите заявку на ремонт</h2>
+          <p class="section-desc">
+            Выберите устройство, бренд и нужные услуги. Стоимость для смартфонов не Apple и планшетов договорная — мы сразу сформируем сообщение для чата с мастером.
+          </p>
+        </div>
+
+        <div class="calc-workspace">
+          <div class="calc-main">
+            <!-- Пометка о запчастях и договорной цене -->
+            <div class="parts-notice-banner reveal">
+              <div class="notice-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M12 8V12.5M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="notice-content">
+                <div class="notice-title">Цены указаны за работу — без стоимости самой детали</div>
+                <p class="notice-text">
+                  Все цены указаны «от» за работу мастера без учёта самой запчасти. Полную стоимость (работа + оригинал или качественный аналог) под вашу модель согласуем в чате.
+                </p>
+              </div>
+            </div>
+
+            <!-- Шаг 1: Тип устройства и бренд -->
+            <div class="calc-card spotlight-card reveal">
+              <div class="calc-step-head">
+                <span class="step-num">01</span>
+                <div>
+                  <h3 class="calc-step-title">Выберите устройство и бренд</h3>
+                  <p class="calc-step-sub">Укажите категорию и, если знаете, точную модель</p>
+                </div>
+              </div>
+
+              <div class="device-type-grid" id="deviceTypeGrid" role="group" aria-label="Тип устройства"></div>
+              <div class="models-grid" id="brandsGrid" role="group" aria-label="Бренд устройства"></div>
+
+              <div style="margin-top: 18px;">
+                <label class="field">
+                  <span class="field-label">Точная модель (необязательно)</span>
+                  <input
+                    type="text"
+                    id="deviceModelInput"
+                    class="field-input"
+                    placeholder="Например: Galaxy S25 Ultra, Xiaomi 15 Pro, iPad Pro M4..."
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <!-- Шаг 2: Выбор услуг (мультивыбор) -->
+            <div class="calc-card spotlight-card reveal">
+              <div class="calc-step-head calc-step-head-split">
+                <div class="calc-step-head-left">
+                  <span class="step-num">02</span>
+                  <div>
+                    <h3 class="calc-step-title">Отметьте нужные работы</h3>
+                    <p class="calc-step-sub">Можно выбрать сразу несколько услуг — все они попадут в сообщение</p>
+                  </div>
+                </div>
+                <div class="service-search-wrap">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                  <input
+                    type="search"
+                    id="deviceServiceSearch"
+                    class="service-search-input"
+                    placeholder="Поиск услуги..."
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div class="services-grid" id="deviceServicesGrid"></div>
+            </div>
+          </div>
+
+          <!-- Правая липкая панель заявки -->
+          <aside class="calc-summary-col reveal">
+            <div class="summary-card spotlight-card">
+              <div class="summary-top">
+                <div>
+                  <span class="summary-eyebrow" id="summaryTypeLabel">Смартфон</span>
+                  <h3 class="summary-model" id="summaryBrandTitle">Samsung</h3>
+                </div>
+                <button type="button" class="text-btn" id="clearDevServicesBtn" hidden>Очистить</button>
+              </div>
+
+              <div class="summary-selected-list" id="devSummaryList"></div>
+
+              <div class="summary-totals">
+                <div class="summary-total-row">
+                  <span>За работу (без детали)</span>
+                  <span class="summary-total-price" id="devSummaryTotal" style="font-size: 24px;">от 1 000 ₽</span>
+                </div>
+                <p class="summary-footnote">
+                  Без учёта стоимости самой запчасти — полную сумму с оригиналом или аналогом согласуем в чате.
+                </p>
+              </div>
+
+              <div class="preview-box summary-preview-mini">
+                <div class="preview-box-head">
+                  <span>Готовое сообщение</span>
+                  <button type="button" class="text-btn" id="copySideMsgBtn">Копировать</button>
+                </div>
+                <pre class="message-preview" id="sideMessagePreview" style="max-height: 170px;"></pre>
+              </div>
+
+              <div class="summary-actions">
+                <button type="button" class="btn btn-primary btn-full btn-shimmer" id="openDevModalBtn">
+                  <span>Добавить комментарий и отправить</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+
+                <div class="summary-quick-chats">
+                  <button type="button" class="btn btn-tg" id="quickTgBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z" />
+                    </svg>
+                    <span>В Telegram</span>
+                  </button>
+                  <button type="button" class="btn btn-vk" id="quickVkBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z" />
+                    </svg>
+                    <span>В ВКонтакте</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- БРЕНДЫ, С КОТОРЫМИ РАБОТАЕМ -->
+    <section class="section" id="brands">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Широкая совместимость</span>
+          <h2 class="section-title">Какие устройства мы ремонтируем</h2>
+          <p class="section-desc">
+            Берём в работу флагманские и повседневные смартфоны, а также планшеты всех популярных производителей.
+          </p>
+        </div>
+
+        <div class="brands-showcase-grid reveal">
+          <div class="brands-group-card spotlight-card">
+            <span class="part-tag part-tag-accent">Смартфоны</span>
+            <h3>Android-смартфоны</h3>
+            <p>Замена изогнутых и плоских AMOLED-дисплеев, аккумуляторов, разъёмов USB-C, камер и восстановление после влаги.</p>
+            <div class="brand-chips" id="showcasePhoneBrands"></div>
+          </div>
+
+          <div class="brands-group-card spotlight-card">
+            <span class="part-tag">Планшеты</span>
+            <h3>iPad и Android-планшеты</h3>
+            <p>Замена стёкол и дисплейных модулей, ремонт контроллеров зарядки, батарей, динамиков и корпусов планшетов.</p>
+            <div class="brand-chips" id="showcaseTabletBrands"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Вопросы и ответы</span>
+          <h2 class="section-title">Частые вопросы по телефонам и планшетам</h2>
+          <p class="section-desc">
+            Коротко ответили на всё самое важное перед обращением в AppHome.
+          </p>
+        </div>
+
+        <div class="faq-list" id="devFaqList"></div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="section contacts-section" id="contacts">
+      <div class="container">
+        <div class="contacts-card spotlight-card reveal">
+          <div class="contacts-left">
+            <span class="section-eyebrow">Свяжитесь с нами</span>
+            <h2 class="section-title">Узнайте точную цену в чате</h2>
+            <p class="contacts-desc">
+              Напишите нам в Telegram или ВКонтакте — выбранное устройство и список услуг автоматически попадут в сообщение.
+            </p>
+
+            <div class="contacts-meta">
+              <div class="contact-item">
+                <span class="contact-label">Адрес сервиса</span>
+                <span class="contact-value">
+                  <span data-config="city">Москва</span>, <span data-config="address">ул. Тверская, д. 18, корп. 1</span>
+                </span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Режим работы</span>
+                <span class="contact-value" data-config="workHours">Ежедневно с 10:00 до 21:00</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Телефон</span>
+                <a href="tel:+79991234567" class="contact-value contact-link" id="contactPhoneLink" data-config="phoneDisplay">
+                  +7 (999) 123-45-67
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contacts-right">
+            <div class="contacts-cta-box">
+              <h3>Выберите удобный мессенджер</h3>
+              <p>Перейдёте в чат с уже подготовленным описанием поломки и устройства.</p>
+              <div class="contacts-buttons">
+                <button type="button" class="btn btn-tg btn-lg btn-full" id="footerTgBtn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z" />
+                  </svg>
+                  <span>Написать в Telegram</span>
+                </button>
+                <button type="button" class="btn btn-vk btn-lg btn-full" id="footerVkBtn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z" />
+                  </svg>
+                  <span>Написать в ВКонтакте</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img src="assets/logo.jpg" alt="AppHome" class="footer-logo-img" />
+          <span class="brand-name" data-config="brandName">AppHome</span>
+        </div>
+        <span class="footer-copy">© <span id="currentYear">2026</span> AppHome. Независимый сервисный центр по ремонту техники.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">iPhone</a>
+        <a href="devices.html">Телефоны и планшеты</a>
+        <a href="index.html#tradein">Б/У и Trade-In</a>
+        <a href="#builder">Подбор ремонта</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ОТПРАВКИ В ЧАТ -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div>
+          <span class="summary-eyebrow">Готовая заявка для чата</span>
+          <h3 class="modal-title" id="modalTitle">Отправить заявку мастеру</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть окно">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-notice">
+          Цены указаны «от» за работу мастера без учёта стоимости самой детали. Полную сумму с оригиналом или аналогом согласуем в чате.
+        </div>
+
+        <div class="modal-fields">
+          <label class="field">
+            <span class="field-label">Ваше имя (необязательно)</span>
+            <input type="text" id="clientNameInput" class="field-input" placeholder="Например: Алексей" />
+          </label>
+          <label class="field">
+            <span class="field-label">Комментарий (необязательно)</span>
+            <input
+              type="text"
+              id="clientCommentInput"
+              class="field-input"
+              placeholder="Например: упал на плитку, экран мерцает"
+            />
+          </label>
+        </div>
+
+        <div class="preview-box">
+          <div class="preview-box-head">
+            <span>Текст сообщения для чата</span>
+            <button type="button" class="text-btn" id="copyModalMsgBtn">Скопировать текст</button>
+          </div>
+          <pre class="message-preview" id="modalMessagePreview"></pre>
+        </div>
+
+        <p class="modal-vk-hint">
+          В <strong>Telegram</strong> текст подставится в поле ввода автоматически. Для <strong>ВКонтакте</strong> мы автоматически скопируем текст в буфер обмена — просто нажмите «Вставить» в открывшемся диалоге.
+        </p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-tg btn-lg" id="modalTgBtn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z" />
+            </svg>
+            <span>Открыть Telegram</span>
+          </button>
+          <button type="button" class="btn btn-vk btn-lg" id="modalVkBtn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z" />
+            </svg>
+            <span>Открыть ВКонтакте</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОБИЛЬНАЯ ЛИПКАЯ ПАНЕЛЬ КОНВЕРСИИ -->
+  <div class="mobile-sticky-bar" aria-label="Быстрая связь">
+    <button type="button" class="msb-btn msb-tg" id="mobileBarTgBtn">Telegram</button>
+    <button type="button" class="msb-btn msb-vk" id="mobileBarVkBtn">ВКонтакте</button>
+    <a href="tel:+79964416185" class="msb-btn msb-call" id="mobileBarPhoneLink">Позвонить</a>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText">Текст заявки скопирован в буфер обмена</span>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="devices.js"></script>
+</body>
+</html>
