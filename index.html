@@ -30,25 +30,6 @@
     <div class="bg-noise"></div>
   </div>
 
-  <!-- Верхняя локальная полоса доверия (как у лидеров рынка во Владимире) -->
-  <div class="top-utility-bar">
-    <div class="container utility-inner">
-      <div class="utility-left">
-        <span class="utility-item">
-          <span class="pulse-dot pulse-dot-sm" aria-hidden="true"></span>
-          <span data-config="city">Владимир</span>, <span data-config="address">ул. Гагарина, 6, этаж 1</span>
-        </span>
-        <span class="utility-sep" aria-hidden="true">&bull;</span>
-        <span class="utility-item" data-config="workHours">Ежедневно с 10:00 до 19:00</span>
-      </div>
-      <div class="utility-right">
-        <a href="#reviews" class="utility-link">Отзывы клиентов</a>
-        <span class="utility-sep" aria-hidden="true">&bull;</span>
-        <a href="tel:+79964416185" class="utility-phone" id="utilityPhoneLink" data-config="phoneDisplay">+7 (996) 441-61-85</a>
-      </div>
-    </div>
-  </div>
-
   <!-- Навигация -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -63,13 +44,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Основная навигация">
-        <a href="index.html" class="is-active">iPhone</a>
-        <a href="devices.html">Телефоны и планшеты</a>
-        <a href="#calculator">Калькулятор</a>
-        <a href="#tradein">Б/У и Trade-In</a>
-        <a href="#parts">Запчасти</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#contacts">Контакты</a>
+        <button type="button" class="nav-tab-btn is-active" data-section-tab="home">Главная</button>
+        <button type="button" class="nav-tab-btn" data-section-tab="calculator">Калькулятор</button>
+        <button type="button" class="nav-tab-btn" data-section-tab="tradein">Б/У и Trade-In</button>
+        <button type="button" class="nav-tab-btn" data-section-tab="about">Вопросы и запчасти</button>
+        <a href="devices.html">Другие телефоны</a>
       </nav>
 
       <div class="header-actions">
@@ -92,115 +71,64 @@
       </div>
     </div>
 
-    <!-- Быстрые мобильные вкладки-экраны (App-режим на телефоне) -->
-    <nav class="mobile-quick-nav" id="mobileQuickNav" aria-label="Разделы приложения">
-      <button type="button" class="mqn-pill is-active" data-mobile-view="repair">Ремонт</button>
-      <button type="button" class="mqn-pill" data-mobile-view="tradein">Б/У и Trade-In</button>
-      <button type="button" class="mqn-pill" data-mobile-view="about">Запчасти и гарантии</button>
-      <button type="button" class="mqn-pill" data-mobile-view="reviews">Отзывы и адрес</button>
+    <!-- Быстрые мобильные вкладки -->
+    <nav class="mobile-quick-nav" id="mobileQuickNav" aria-label="Разделы сайта">
+      <button type="button" class="mqn-pill is-active" data-section-tab="home">Главная</button>
+      <button type="button" class="mqn-pill" data-section-tab="calculator">Калькулятор</button>
+      <button type="button" class="mqn-pill" data-section-tab="tradein">Б/У и Trade-In</button>
+      <button type="button" class="mqn-pill" data-section-tab="about">Вопросы</button>
       <a href="devices.html" class="mqn-pill">Другие телефоны</a>
     </nav>
 
     <!-- Мобильное меню -->
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <div class="container mobile-menu-inner">
-        <a href="index.html" class="mobile-link is-active">Ремонт iPhone</a>
+        <button type="button" class="mobile-link mobile-tab-btn is-active" data-section-tab="home">Главная (Заявка, Адрес, Отзывы)</button>
+        <button type="button" class="mobile-link mobile-tab-btn" data-section-tab="calculator">Калькулятор ремонта iPhone</button>
+        <button type="button" class="mobile-link mobile-tab-btn" data-section-tab="tradein">Б/У iPhone и Trade-In</button>
+        <button type="button" class="mobile-link mobile-tab-btn" data-section-tab="about">Запчасти, гарантии и FAQ</button>
         <a href="devices.html" class="mobile-link">Телефоны и планшеты</a>
-        <a href="#calculator" class="mobile-link">Калькулятор цен</a>
-        <a href="#tradein" class="mobile-link">Б/У iPhone и Trade-In</a>
-        <a href="#parts" class="mobile-link">Оригинал и аналоги</a>
-        <a href="#advantages" class="mobile-link">Преимущества</a>
-        <a href="#reviews" class="mobile-link">Отзывы клиентов</a>
-        <a href="#faq" class="mobile-link">Частые вопросы</a>
-        <a href="#contacts" class="mobile-link">Контакты</a>
         <button type="button" class="btn btn-primary mobile-cta" id="mobileChatBtn">
-          Открыть расчёт и чат
+          Оставить заявку в чате
         </button>
       </div>
     </div>
   </header>
 
-  <main id="top" data-active-mobile-view="repair">
-    <!-- ЛЕНТА ИНТЕРАКТИВНЫХ ИСТОРИЙ (iOS STORIES) -->
-    <section class="stories-bar" data-mview="repair" aria-label="Истории AppHome">
-      <div class="container">
-        <div class="stories-track" id="storiesTrack">
-          <!-- Заполняется из data.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- HERO-СЕКЦИЯ -->
-    <section class="hero section" data-mview="repair">
+  <main id="top" data-active-tab="home">
+    <!-- HERO-СЕКЦИЯ (ГЛАВНАЯ: ПРОСТО И ПОНЯТНО) -->
+    <section class="hero section" data-tab="home">
       <div class="container hero-grid">
         <div class="hero-content reveal">
-          <div class="pill-badge pill-badge-subtle">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span><span data-config="city">Владимир</span> &bull; <span data-config="address">ул. Гагарина, 6, этаж 1</span></span>
-          </div>
-
           <h1 class="hero-title">
             Ремонт <span class="text-gradient">iPhone</span>
           </h1>
 
           <p class="hero-subtitle">
-            Бесплатная диагностика, сохранение всех данных и заводская проклейка влагозащиты.
-            Отметьте нужные услуги — и перейдите в <strong>Telegram</strong> или <strong>ВКонтакте</strong> с готовым обращением.
+            Бесплатная диагностика, честная цена до начала работ и полная сохранность ваших данных.
           </p>
 
           <div class="hero-actions">
-            <a href="#calculator" class="btn btn-primary btn-lg btn-shimmer">
-              <span>Выбрать модель и услуги</span>
+            <button type="button" class="btn btn-primary btn-lg btn-shimmer" data-section-tab="calculator">
+              <span>Посчитать ремонт</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </a>
-            <a href="devices.html" class="btn btn-glass btn-lg">
-              Другие телефоны и планшеты
-            </a>
+            </button>
+            <button type="button" class="btn btn-glass btn-lg" id="heroQuickModalBtn">
+              Оставить заявку
+            </button>
           </div>
 
-          <div class="hero-trust-strip">
-            <div class="trust-chip">
-              <span class="trust-chip-icon" aria-hidden="true">✓</span>
-              <span>Диагностика <strong>0 ₽</strong></span>
-            </div>
-            <div class="trust-chip">
-              <span class="trust-chip-icon" aria-hidden="true">✓</span>
-              <span><strong>Оригинал</strong> и аналоги</span>
-            </div>
-            <div class="trust-chip">
-              <span class="trust-chip-icon" aria-hidden="true">✓</span>
-              <span>Данные <strong>не удаляем</strong></span>
-            </div>
-            <div class="trust-chip">
-              <span class="trust-chip-icon" aria-hidden="true">✓</span>
-              <span>Гарантия на ремонт</span>
-            </div>
+          <div class="hero-address-line">
+            <span class="pulse-dot pulse-dot-sm" aria-hidden="true"></span>
+            <span><span data-config="city">Владимир</span>, <span data-config="address">ул. Гагарина, 6, этаж 1</span> &bull; <span data-config="workHours">Ежедневно с 10:00 до 19:00</span></span>
           </div>
         </div>
 
-        <!-- Правая конверсионная карточка вместо огромного фото -->
+        <!-- Правая чистая карточка популярных услуг -->
         <div class="hero-visual reveal reveal-delay-1">
           <div class="hero-offer-card spotlight-card">
-            <div class="hero-mini-banner">
-              <img
-                src="assets/hero-iphone.jpg"
-                alt="Ремонт iPhone в AppHome"
-                class="hero-mini-img"
-                loading="eager"
-              />
-              <div class="hero-mini-overlay">
-                <span class="hero-mini-badge">
-                  <span class="pulse-dot" aria-hidden="true"></span>
-                  Принимаем ежедневно 10:00–19:00
-                </span>
-                <div class="hero-mini-address">
-                  <span data-config="city">Владимир</span>, <span data-config="address">ул. Гагарина, 6, этаж 1</span>
-                </div>
-              </div>
-            </div>
-
             <div class="hero-quick-body">
               <div class="hero-quick-head">
                 <span class="hero-quick-title">Популярные услуги</span>
@@ -223,7 +151,7 @@
                   </span>
                 </button>
                 <button type="button" class="hero-quick-row" data-quick-service="housing">
-                  <span class="hqr-name">Замена корпуса iPhone</span>
+                  <span class="hqr-name">Замена корпуса</span>
                   <span class="hqr-right">
                     <span class="hqr-price">от 1 500 ₽</span>
                     <span class="hqr-arrow" aria-hidden="true">→</span>
@@ -247,15 +175,9 @@
 
               <div class="hero-quick-footer">
                 <button type="button" class="btn btn-tg btn-sm" id="heroTgBtn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z" />
-                  </svg>
-                  <span>Узнать цену в Telegram</span>
+                  <span>Написать в Telegram</span>
                 </button>
                 <button type="button" class="btn btn-vk btn-sm" id="heroVkBtn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z" />
-                  </svg>
                   <span>В ВКонтакте</span>
                 </button>
               </div>
@@ -265,44 +187,44 @@
       </div>
     </section>
 
-    <!-- БЕГУЩАЯ СТРОКА ПРЕИМУЩЕСТВ (MARQUEE) -->
-    <div class="marquee-strip" data-mview="desktop-only" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Ремонт iPhone</span>
-        <span class="marquee-dot">✦</span>
-        <span>Бесплатная диагностика 0 ₽</span>
-        <span class="marquee-dot">✦</span>
-        <span>Оригинал и качественные аналоги</span>
-        <span class="marquee-dot">✦</span>
-        <span>Сохранение всех данных</span>
-        <span class="marquee-dot">✦</span>
-        <span>Заводская проклейка влагозащиты</span>
-        <span class="marquee-dot">✦</span>
-        <span>Смартфоны и планшеты</span>
-        <span class="marquee-dot">✦</span>
-        <span>Ремонт iPhone</span>
-        <span class="marquee-dot">✦</span>
-        <span>Бесплатная диагностика 0 ₽</span>
-        <span class="marquee-dot">✦</span>
-        <span>Оригинал и качественные аналоги</span>
-        <span class="marquee-dot">✦</span>
-        <span>Сохранение всех данных</span>
-        <span class="marquee-dot">✦</span>
-        <span>Заводская проклейка влагозащиты</span>
-        <span class="marquee-dot">✦</span>
-        <span>Смартфоны и планшеты</span>
-        <span class="marquee-dot">✦</span>
+    <!-- КОМПАКТНЫЕ ПЛИТКИ РАЗДЕЛОВ -->
+    <section class="section home-hub-section" data-tab="home">
+      <div class="container">
+        <div class="home-hub-grid">
+          <button type="button" class="hub-card spotlight-card" data-section-tab="calculator">
+            <h3>Калькулятор ремонта</h3>
+            <p>Выбрать модель и услуги</p>
+            <span class="hub-card-link">Открыть →</span>
+          </button>
+
+          <button type="button" class="hub-card spotlight-card" data-section-tab="tradein">
+            <h3>Б/У iPhone и Trade-In</h3>
+            <p>Купить или обменять iPhone</p>
+            <span class="hub-card-link">Открыть →</span>
+          </button>
+
+          <button type="button" class="hub-card spotlight-card" data-section-tab="about">
+            <h3>Запчасти и вопросы</h3>
+            <p>Оригинал, аналоги и ответы</p>
+            <span class="hub-card-link">Открыть →</span>
+          </button>
+
+          <a href="devices.html" class="hub-card spotlight-card">
+            <h3>Другие телефоны</h3>
+            <p>Android-смартфоны и планшеты</p>
+            <span class="hub-card-link">Перейти →</span>
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- КАЛЬКУЛЯТОР СТОИМОСТИ -->
-    <section class="section calculator-section" id="calculator" data-mview="repair">
+    <section class="section calculator-section" id="calculator" data-tab="calculator">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Интерактивный расчёт</span>
-          <h2 class="section-title">Калькулятор стоимости ремонта</h2>
+          <h2 class="section-title">Калькулятор ремонта iPhone</h2>
           <p class="section-desc">
-            Выберите модель iPhone и отметьте одну или несколько услуг — итоговая сумма и сообщение для чата сформируются автоматически.
+            Цены указаны «от» за работу мастера без стоимости самой детали. Полную сумму согласуем в чате.
           </p>
         </div>
 
@@ -340,22 +262,6 @@
         <!-- РЕЖИМ 1: КАЛЬКУЛЯТОР IPHONE -->
         <div class="calc-workspace" id="iphoneCalcPanel">
           <div class="calc-main">
-            <!-- Важная пометка о запчастях -->
-            <div class="parts-notice-banner reveal">
-              <div class="notice-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
-                  <path d="M12 8V12.5M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-              </div>
-              <div class="notice-content">
-                <div class="notice-title">Цены указаны за работу — без стоимости самой детали</div>
-                <p class="notice-text" data-config="partsNotice">
-                  Все цены на сайте указаны «от» за работу мастера — без учёта стоимости самой детали. Полную стоимость (работа + оригинал или качественный аналог) под вашу модель согласуем в чате.
-                </p>
-              </div>
-            </div>
-
             <!-- Шаг 1: Выбор серии и модели -->
             <div class="calc-card spotlight-card reveal">
               <div class="calc-step-head">
@@ -600,7 +506,7 @@
     </section>
 
     <!-- Б/У IPHONE, TRADE-IN И ВЫКУП -->
-    <section class="section tradein-section" id="tradein" data-mview="tradein">
+    <section class="section tradein-section" id="tradein" data-tab="tradein">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Магазин и обмен AppHome</span>
@@ -701,8 +607,8 @@
       </div>
     </section>
 
-    <!-- ЭТАПЫ РАБОТЫ (КАК ПРОХОДИТ РЕМОНТ) -->
-    <section class="section process-section" id="process" data-mview="about">
+    <!-- ЭТАПЫ РАБОТЫ (СКРЫТО — ИЗБЫТОЧНО) -->
+    <section class="section process-section" id="process" data-tab="hidden-archive">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Прозрачный процесс</span>
@@ -754,8 +660,8 @@
       </div>
     </section>
 
-    <!-- ЗАКРЫТИЕ ГЛАВНЫХ СТРАХОВ КЛИЕНТОВ (CRO АНТИ-ВОЗРАЖЕНИЯ) -->
-    <section class="section trust-guarantees-section" id="guarantees" data-mview="about">
+    <!-- ЗАКРЫТИЕ ГЛАВНЫХ СТРАХОВ (СКРЫТО — ВСЁ УЖЕ В FAQ) -->
+    <section class="section trust-guarantees-section" id="guarantees" data-tab="hidden-archive">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Честные правила</span>
@@ -835,7 +741,7 @@
     </section>
 
     <!-- СРАВНЕНИЕ ЗАПЧАСТЕЙ -->
-    <section class="section parts-section" id="parts" data-mview="about">
+    <section class="section parts-section" id="parts" data-tab="about">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Честный выбор</span>
@@ -953,8 +859,8 @@
       </div>
     </section>
 
-    <!-- ПРЕИМУЩЕСТВА (BENTO GRID) -->
-    <section class="section advantages-section" id="advantages" data-mview="desktop-only">
+    <!-- ПРЕИМУЩЕСТВА (СКРЫТО — ИЗБЫТОЧНО) -->
+    <section class="section advantages-section" id="advantages" data-tab="hidden-archive">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Стандарты AppHome</span>
@@ -1025,8 +931,8 @@
       </div>
     </section>
 
-    <!-- ОТЗЫВЫ -->
-    <section class="section reviews-section" id="reviews" data-mview="reviews">
+    <!-- ОТЗЫВЫ И КАРТА (НА ГЛАВНОЙ) -->
+    <section class="section reviews-section" id="reviews" data-tab="home">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Яндекс Карты &bull; Live</span>
@@ -1106,7 +1012,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section faq-section" id="faq" data-mview="about">
+    <section class="section faq-section" id="faq" data-tab="about">
       <div class="container faq-container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Вопросы и ответы</span>
@@ -1122,8 +1028,8 @@
       </div>
     </section>
 
-    <!-- КОНТАКТЫ -->
-    <section class="section contacts-section" id="contacts" data-mview="reviews">
+    <!-- КОНТАКТЫ И АДРЕС (НА ГЛАВНОЙ) -->
+    <section class="section contacts-section" id="contacts" data-tab="home">
       <div class="container">
         <div class="contacts-card spotlight-card reveal">
           <div class="contacts-left">
@@ -1189,12 +1095,11 @@
         <span class="footer-copy">© <span id="currentYear">2026</span> AppHome. Независимый сервисный центр по ремонту техники.</span>
       </div>
       <div class="footer-links">
-        <a href="index.html">iPhone</a>
+        <button type="button" class="footer-tab-link" data-section-tab="home">Главная</button>
+        <button type="button" class="footer-tab-link" data-section-tab="calculator">Калькулятор</button>
+        <button type="button" class="footer-tab-link" data-section-tab="tradein">Б/У и Trade-In</button>
+        <button type="button" class="footer-tab-link" data-section-tab="about">Запчасти и FAQ</button>
         <a href="devices.html">Телефоны и планшеты</a>
-        <a href="#calculator">Калькулятор</a>
-        <a href="#tradein">Б/У и Trade-In</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contacts">Контакты</a>
       </div>
     </div>
   </footer>

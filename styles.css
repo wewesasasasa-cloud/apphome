@@ -799,6 +799,14 @@ body.modal-open {
   margin-bottom: 28px;
 }
 
+.hero-address-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
 .hero-trust-strip {
   display: flex;
   flex-wrap: wrap;
@@ -3297,6 +3305,152 @@ body.modal-open {
   }
 }
 
+/* ============================================================================
+   АРХИТЕКТУРА РАЗДЕЛОВ (ГЛАВНАЯ + ВКЛАДКИ НА ПК И НА ТЕЛЕФОНЕ)
+   ============================================================================ */
+main[data-active-tab] > [data-tab] {
+  display: none;
+}
+
+main[data-active-tab="home"] > [data-tab="home"],
+main[data-active-tab="calculator"] > [data-tab="calculator"],
+main[data-active-tab="tradein"] > [data-tab="tradein"],
+main[data-active-tab="about"] > [data-tab="about"] {
+  display: block;
+  animation: mobileViewIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mobileViewIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.nav-links .nav-tab-btn {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: color var(--spring-fast), background var(--spring-fast);
+}
+
+.nav-links .nav-tab-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-links .nav-tab-btn.is-active {
+  color: #09090b;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.16);
+}
+
+.mobile-tab-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.footer-tab-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.footer-tab-link:hover {
+  color: #ffffff;
+}
+
+/* Плитки-переходы по разделам на Главной */
+.home-hub-section {
+  padding: 18px 0 42px;
+}
+
+.home-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform var(--spring-smooth), border-color var(--spring-fast), background var(--spring-fast);
+}
+
+.hub-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 197, 176, 0.42);
+  background: var(--bg-card-strong);
+}
+
+.hub-card-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+
+.hub-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hub-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.hub-card-link {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+@media (max-width: 1020px) {
+  .home-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Новые мобильные элементы (по умолчанию скрыты на десктопе) */
 .mobile-quick-nav,
 .xray-mobile-toggle,
@@ -3526,45 +3680,46 @@ body.modal-open {
     font-size: 11.5px;
   }
 
-  /* ==========================================================================
-     МОБИЛЬНЫЙ APP-РЕЖИМ (КОРОТКИЕ ЭКРАНЫ-ВКЛАДКИ ВМЕСТО ДЛИННОГО СПИСКА)
-     ========================================================================== */
-  main[data-active-mobile-view] > [data-mview] {
-    display: none;
-  }
-
-  main[data-active-mobile-view="repair"] > [data-mview="repair"],
-  main[data-active-mobile-view="tradein"] > [data-mview="tradein"],
-  main[data-active-mobile-view="about"] > [data-mview="about"],
-  main[data-active-mobile-view="reviews"] > [data-mview="reviews"] {
-    display: block;
-    animation: mobileViewIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  @keyframes mobileViewIn {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 14px, 0) scale(0.99);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-  }
-
   /* Убираем лишние дублирующие блоки на телефоне для максимальной компактности */
-  .hero-actions,
   .online-consult-bar {
     display: none;
   }
 
+  .home-hub-section {
+    padding: 8px 0 24px;
+  }
+
+  .home-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hub-card {
+    padding: 15px 14px;
+    border-radius: 20px;
+    gap: 6px;
+  }
+
+  .hub-card h3 {
+    font-size: 15px;
+  }
+
+  .hub-card p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .hub-card-link {
+    font-size: 12px;
+  }
+
   .hero {
-    padding-top: 10px;
+    padding-top: 12px;
     padding-bottom: 18px;
   }
 
   .hero-grid {
-    gap: 14px;
+    gap: 16px;
   }
 
   .hero-title {
@@ -3574,14 +3729,35 @@ body.modal-open {
 
   .hero-subtitle {
     font-size: 14px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
-  .calculator-section {
-    padding-top: 18px;
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .hero-actions .btn {
+    padding: 12px 10px;
+    font-size: 13px;
+    min-height: 46px;
+    width: 100%;
+  }
+
+  .calculator-section,
+  .tradein-section,
+  .parts-section {
+    padding-top: 20px;
   }
 
   /* Чипы доверия — компактная горизонтальная лента в 1 ряд */
+  .hero-address-line {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
   .hero-trust-strip {
     display: flex;
     flex-wrap: nowrap;

@@ -1242,53 +1242,65 @@
   // МОБИЛЬНЫЕ УЛУЧШЕНИЯ (СХЕМА, СПИСОК УСЛУГ, КАРТА/ОТЗЫВЫ БЕЗ ЗАЛИПАНИЯ)
   // ==========================================================================
   // ==========================================================================
-  // МОБИЛЬНЫЕ ВКЛАДКИ-ЭКРАНЫ (КОРОТКАЯ APP-ВЕРСИЯ НА ТЕЛЕФОНЕ)
+  // ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ САЙТА (ГЛАВНАЯ / КАЛЬКУЛЯТОР / Б/У / ЗАПЧАСТИ)
   // ==========================================================================
-  function setMobileView(viewName, scrollTopNow = false) {
+  function setActiveTab(tabName, scrollTopNow = true) {
     const mainEl = $("#top");
     if (!mainEl) return;
-    mainEl.setAttribute("data-active-mobile-view", viewName);
-    $$("#mobileQuickNav [data-mobile-view]").forEach((btn) => {
-      const active = btn.getAttribute("data-mobile-view") === viewName;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", String(active));
+    mainEl.setAttribute("data-active-tab", tabName);
+
+    $$("[data-section-tab]").forEach((btn) => {
+      const isMatch = btn.getAttribute("data-section-tab") === tabName;
+      if (btn.classList.contains("nav-tab-btn") || btn.classList.contains("mqn-pill") || btn.classList.contains("mobile-tab-btn")) {
+        btn.classList.toggle("is-active", isMatch);
+      }
     });
-    // Принудительно показываем reveal-элементы внутри открытой вкладки
-    $$(`[data-mview="${viewName}"] .reveal`).forEach((el) => el.classList.add("is-visible"));
-    if (scrollTopNow && window.innerWidth <= 820) {
+
+    // Закрываем мобильное меню при выборе раздела
+    const mobileMenu = $("#mobileMenu");
+    const burgerBtn = $("#burgerBtn");
+    if (mobileMenu && mobileMenu.classList.contains("is-open")) {
+      mobileMenu.classList.remove("is-open");
+      mobileMenu.setAttribute("aria-hidden", "true");
+      if (burgerBtn) {
+        burgerBtn.classList.remove("is-open");
+        burgerBtn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    // Принудительно показываем все reveal-элементы внутри открытого раздела
+    $$(`[data-tab="${tabName}"] .reveal`).forEach((el) => el.classList.add("is-visible"));
+
+    if (scrollTopNow) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
   function initMobileEnhancements() {
-    const quickNav = $("#mobileQuickNav");
-    if (quickNav) {
-      quickNav.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-mobile-view]");
-        if (!btn) return;
-        setMobileView(btn.getAttribute("data-mobile-view"), true);
-      });
-    }
-
-    // Якорные ссылки в мобильном меню и внутри контента автоматически переключают мобильную вкладку
-    const anchorToView = {
-      "#calculator": "repair",
-      "#tradein": "tradein",
-      "#process": "about",
-      "#guarantees": "about",
-      "#parts": "about",
-      "#faq": "about",
-      "#reviews": "reviews",
-      "#contacts": "reviews"
-    };
+    // Делегированный клик по всем кнопкам переключения разделов (шапка, мобильная полоса, плитки, футер)
     document.addEventListener("click", (e) => {
-      const link = e.target.closest("a[href^='#']");
-      if (!link || window.innerWidth > 820) return;
-      const hash = link.getAttribute("href");
-      if (anchorToView[hash]) {
-        setMobileView(anchorToView[hash], false);
+      const tabBtn = e.target.closest("[data-section-tab]");
+      if (!tabBtn) return;
+      const targetTab = tabBtn.getAttribute("data-section-tab");
+      if (targetTab) {
+        setActiveTab(targetTab, true);
       }
     });
+
+    // Поддержка прямого открытия с хешем (например index.html#tradein из devices.html)
+    const hashMap = {
+      "#calculator": "calculator",
+      "#tradein": "tradein",
+      "#parts": "about",
+      "#process": "about",
+      "#guarantees": "about",
+      "#faq": "about",
+      "#reviews": "home",
+      "#contacts": "home"
+    };
+    if (window.location.hash && hashMap[window.location.hash]) {
+      setActiveTab(hashMap[window.location.hash], false);
+    }
 
     const xrayToggle = $("#xrayMobileToggle");
     const xrayWrap = $("#iphoneXrayWrap");
@@ -1375,8 +1387,8 @@
       });
     }
 
-    // Кнопки открытия модального окна (включая умную мобильную пилюлю)
-    const openModalTriggers = ["#headerChatBtn", "#mobileChatBtn", "#openBookingModalBtn", "#mobileCartPill"];
+    // Кнопки открытия модального окна (включая умную мобильную пилюлю и кнопку в Hero)
+    const openModalTriggers = ["#headerChatBtn", "#mobileChatBtn", "#openBookingModalBtn", "#mobileCartPill", "#heroQuickModalBtn"];
     openModalTriggers.forEach((sel) => {
       const btn = $(sel);
       if (btn) {
@@ -1515,17 +1527,16 @@
       });
     }
 
-    // Быстрые строки популярных услуг в Hero-карточке
+    // Быстрые строки популярных услуг в Hero-карточке -> сразу открывают раздел Калькулятор
     $$("[data-quick-service]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const serviceId = btn.getAttribute("data-quick-service");
         if (!serviceId) return;
+        setActiveTab("calculator", true);
         setMode("iphone");
         state.selectedServices.add(serviceId);
         renderServices();
         renderSummary();
-        const calcSection = $("#calculator");
-        if (calcSection) calcSection.scrollIntoView({ behavior: "smooth" });
       });
     });
 
