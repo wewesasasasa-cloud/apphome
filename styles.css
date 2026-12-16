@@ -3526,34 +3526,59 @@ body.modal-open {
     font-size: 11.5px;
   }
 
+  /* ==========================================================================
+     МОБИЛЬНЫЙ APP-РЕЖИМ (КОРОТКИЕ ЭКРАНЫ-ВКЛАДКИ ВМЕСТО ДЛИННОГО СПИСКА)
+     ========================================================================== */
+  main[data-active-mobile-view] > [data-mview] {
+    display: none;
+  }
+
+  main[data-active-mobile-view="repair"] > [data-mview="repair"],
+  main[data-active-mobile-view="tradein"] > [data-mview="tradein"],
+  main[data-active-mobile-view="about"] > [data-mview="about"],
+  main[data-active-mobile-view="reviews"] > [data-mview="reviews"] {
+    display: block;
+    animation: mobileViewIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes mobileViewIn {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.99);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  /* Убираем лишние дублирующие блоки на телефоне для максимальной компактности */
+  .hero-actions,
+  .online-consult-bar {
+    display: none;
+  }
+
   .hero {
-    padding-top: 14px;
-    padding-bottom: 28px;
+    padding-top: 10px;
+    padding-bottom: 18px;
   }
 
   .hero-grid {
-    gap: 20px;
+    gap: 14px;
   }
 
   .hero-title {
-    font-size: clamp(30px, 8.8vw, 40px);
-    margin-bottom: 10px;
+    font-size: clamp(28px, 8.2vw, 38px);
+    margin-bottom: 8px;
   }
 
   .hero-subtitle {
-    font-size: 14.5px;
-    margin-bottom: 16px;
+    font-size: 14px;
+    margin-bottom: 12px;
   }
 
-  .hero-actions {
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-    min-height: 48px;
+  .calculator-section {
+    padding-top: 18px;
   }
 
   /* Чипы доверия — компактная горизонтальная лента в 1 ряд */

@@ -936,12 +936,18 @@
         const targetSel = ctaBtn.getAttribute("data-story-target");
         closeStory();
         if (targetSel === "#tradein-eval") {
+          setMobileView("tradein");
           const evalTab = $("#tradeTabEval");
           if (evalTab) evalTab.click();
           const sec = $("#tradein");
           if (sec) sec.scrollIntoView({ behavior: "smooth" });
           return;
         }
+        if (targetSel === "#tradein") setMobileView("tradein");
+        else if (targetSel === "#parts" || targetSel === "#guarantees" || targetSel === "#faq") setMobileView("about");
+        else if (targetSel === "#reviews" || targetSel === "#contacts") setMobileView("reviews");
+        else if (targetSel === "#calculator") setMobileView("repair");
+
         if (targetSel === "#reviews" && STORIES[activeIdx] && STORIES[activeIdx].id === "location") {
           const mapTab = $("[data-ymt='map']");
           if (mapTab) mapTab.click();
@@ -1235,7 +1241,55 @@
   // ==========================================================================
   // МОБИЛЬНЫЕ УЛУЧШЕНИЯ (СХЕМА, СПИСОК УСЛУГ, КАРТА/ОТЗЫВЫ БЕЗ ЗАЛИПАНИЯ)
   // ==========================================================================
+  // ==========================================================================
+  // МОБИЛЬНЫЕ ВКЛАДКИ-ЭКРАНЫ (КОРОТКАЯ APP-ВЕРСИЯ НА ТЕЛЕФОНЕ)
+  // ==========================================================================
+  function setMobileView(viewName, scrollTopNow = false) {
+    const mainEl = $("#top");
+    if (!mainEl) return;
+    mainEl.setAttribute("data-active-mobile-view", viewName);
+    $$("#mobileQuickNav [data-mobile-view]").forEach((btn) => {
+      const active = btn.getAttribute("data-mobile-view") === viewName;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    // Принудительно показываем reveal-элементы внутри открытой вкладки
+    $$(`[data-mview="${viewName}"] .reveal`).forEach((el) => el.classList.add("is-visible"));
+    if (scrollTopNow && window.innerWidth <= 820) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
   function initMobileEnhancements() {
+    const quickNav = $("#mobileQuickNav");
+    if (quickNav) {
+      quickNav.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mobile-view]");
+        if (!btn) return;
+        setMobileView(btn.getAttribute("data-mobile-view"), true);
+      });
+    }
+
+    // Якорные ссылки в мобильном меню и внутри контента автоматически переключают мобильную вкладку
+    const anchorToView = {
+      "#calculator": "repair",
+      "#tradein": "tradein",
+      "#process": "about",
+      "#guarantees": "about",
+      "#parts": "about",
+      "#faq": "about",
+      "#reviews": "reviews",
+      "#contacts": "reviews"
+    };
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[href^='#']");
+      if (!link || window.innerWidth > 820) return;
+      const hash = link.getAttribute("href");
+      if (anchorToView[hash]) {
+        setMobileView(anchorToView[hash], false);
+      }
+    });
+
     const xrayToggle = $("#xrayMobileToggle");
     const xrayWrap = $("#iphoneXrayWrap");
     if (xrayToggle && xrayWrap) {

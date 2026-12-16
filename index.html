@@ -92,12 +92,12 @@
       </div>
     </div>
 
-    <!-- Быстрые мобильные разделы (свайп-полоса под палец) -->
-    <nav class="mobile-quick-nav" id="mobileQuickNav" aria-label="Быстрые разделы">
-      <a href="#calculator" class="mqn-pill is-active">Ремонт</a>
-      <a href="#tradein" class="mqn-pill">Б/У и Trade-In</a>
-      <a href="#parts" class="mqn-pill">Запчасти</a>
-      <a href="#reviews" class="mqn-pill">Отзывы и карта</a>
+    <!-- Быстрые мобильные вкладки-экраны (App-режим на телефоне) -->
+    <nav class="mobile-quick-nav" id="mobileQuickNav" aria-label="Разделы приложения">
+      <button type="button" class="mqn-pill is-active" data-mobile-view="repair">Ремонт</button>
+      <button type="button" class="mqn-pill" data-mobile-view="tradein">Б/У и Trade-In</button>
+      <button type="button" class="mqn-pill" data-mobile-view="about">Запчасти и гарантии</button>
+      <button type="button" class="mqn-pill" data-mobile-view="reviews">Отзывы и адрес</button>
       <a href="devices.html" class="mqn-pill">Другие телефоны</a>
     </nav>
 
@@ -120,9 +120,9 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" data-active-mobile-view="repair">
     <!-- ЛЕНТА ИНТЕРАКТИВНЫХ ИСТОРИЙ (iOS STORIES) -->
-    <section class="stories-bar" aria-label="Истории AppHome">
+    <section class="stories-bar" data-mview="repair" aria-label="Истории AppHome">
       <div class="container">
         <div class="stories-track" id="storiesTrack">
           <!-- Заполняется из data.js -->
@@ -131,7 +131,7 @@
     </section>
 
     <!-- HERO-СЕКЦИЯ -->
-    <section class="hero section">
+    <section class="hero section" data-mview="repair">
       <div class="container hero-grid">
         <div class="hero-content reveal">
           <div class="pill-badge pill-badge-subtle">
@@ -266,7 +266,7 @@
     </section>
 
     <!-- БЕГУЩАЯ СТРОКА ПРЕИМУЩЕСТВ (MARQUEE) -->
-    <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-strip" data-mview="desktop-only" aria-hidden="true">
       <div class="marquee-track">
         <span>Ремонт iPhone</span>
         <span class="marquee-dot">✦</span>
@@ -296,7 +296,7 @@
     </div>
 
     <!-- КАЛЬКУЛЯТОР СТОИМОСТИ -->
-    <section class="section calculator-section" id="calculator">
+    <section class="section calculator-section" id="calculator" data-mview="repair">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Интерактивный расчёт</span>
@@ -600,7 +600,7 @@
     </section>
 
     <!-- Б/У IPHONE, TRADE-IN И ВЫКУП -->
-    <section class="section tradein-section" id="tradein">
+    <section class="section tradein-section" id="tradein" data-mview="tradein">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Магазин и обмен AppHome</span>
@@ -702,7 +702,7 @@
     </section>
 
     <!-- ЭТАПЫ РАБОТЫ (КАК ПРОХОДИТ РЕМОНТ) -->
-    <section class="section process-section" id="process">
+    <section class="section process-section" id="process" data-mview="about">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Прозрачный процесс</span>
@@ -755,7 +755,7 @@
     </section>
 
     <!-- ЗАКРЫТИЕ ГЛАВНЫХ СТРАХОВ КЛИЕНТОВ (CRO АНТИ-ВОЗРАЖЕНИЯ) -->
-    <section class="section trust-guarantees-section" id="guarantees">
+    <section class="section trust-guarantees-section" id="guarantees" data-mview="about">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Честные правила</span>
@@ -835,7 +835,7 @@
     </section>
 
     <!-- СРАВНЕНИЕ ЗАПЧАСТЕЙ -->
-    <section class="section parts-section" id="parts">
+    <section class="section parts-section" id="parts" data-mview="about">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Честный выбор</span>
@@ -954,7 +954,7 @@
     </section>
 
     <!-- ПРЕИМУЩЕСТВА (BENTO GRID) -->
-    <section class="section advantages-section" id="advantages">
+    <section class="section advantages-section" id="advantages" data-mview="desktop-only">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Стандарты AppHome</span>
@@ -1026,7 +1026,7 @@
     </section>
 
     <!-- ОТЗЫВЫ -->
-    <section class="section reviews-section" id="reviews">
+    <section class="section reviews-section" id="reviews" data-mview="reviews">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Яндекс Карты &bull; Live</span>
@@ -1106,7 +1106,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section faq-section" id="faq">
+    <section class="section faq-section" id="faq" data-mview="about">
       <div class="container faq-container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Вопросы и ответы</span>
@@ -1123,7 +1123,7 @@
     </section>
 
     <!-- КОНТАКТЫ -->
-    <section class="section contacts-section" id="contacts">
+    <section class="section contacts-section" id="contacts" data-mview="reviews">
       <div class="container">
         <div class="contacts-card spotlight-card reveal">
           <div class="contacts-left">
