@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  КОНФИГУРАЦИЯ И ДАННЫЕ САЙТА APPHOME
+ *  КОНФИГУРАЦИЯ И ДАННЫЕ САЙТА SMART PRICE
  *  ----------------------------------------------------------------------------
  *  Этот файл устроен модульно:
  *  1. SITE_CONFIG        — контакты, ссылки на Telegram и ВК, адрес.
@@ -22,7 +22,7 @@
 window.APPHOME_DATA = {
   // 1. ОСНОВНЫЕ КОНТАКТЫ И НАСТРОЙКИ
   SITE_CONFIG: {
-    brandName: "AppHome",
+    brandName: "Smart Price",
     tagline: "Премиальный сервис ремонта iPhone",
     city: "Владимир",
     address: "ул. Гагарина, 6, этаж 1",
@@ -35,8 +35,8 @@ window.APPHOME_DATA = {
     yandexReviewsSummary: "213 отзывов • 233 оценки на Яндекс Картах",
 
     // Замените на реальные юзернеймы без символа @ и без https://
-    telegramUsername: "apphome_service", // откроет https://t.me/apphome_service?text=...
-    vkGroup: "apphome_service",          // откроет https://vk.me/apphome_service
+    telegramUsername: "smartprice_service", // откроет https://t.me/smartprice_service?text=...
+    vkGroup: "smartprice_service",          // откроет https://vk.me/smartprice_service
 
     // Пометка о запчастях и стоимости работы без детали
     partsNotice:
@@ -300,8 +300,8 @@ window.APPHOME_DATA = {
     },
     {
       parameter: "Подбор и гарантия",
-      original: "Согласуем в чате, расширенная гарантия AppHome",
-      analog: "Согласуем в чате, официальная гарантия AppHome"
+      original: "Согласуем в чате, расширенная гарантия Smart Price",
+      analog: "Согласуем в чате, официальная гарантия Smart Price"
     }
   ],
 
@@ -679,7 +679,7 @@ window.APPHOME_DATA = {
         tag: "Титан • Pro",
         group: "pro",
         storages: ["128 ГБ", "256 ГБ", "512 ГБ"],
-        perks: "Титановый корпус • 120 Гц • Гарантия AppHome"
+        perks: "Титановый корпус • 120 Гц • Гарантия Smart Price"
       },
       {
         id: "preowned-16-pro",
