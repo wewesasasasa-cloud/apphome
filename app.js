@@ -1095,11 +1095,8 @@
                 </div>
               </div>
               <div class="preowned-actions">
-                <button type="button" class="btn btn-tg" data-preowned-tg="${item.id}">
-                  <span>Наличие в Telegram</span>
-                </button>
-                <button type="button" class="btn btn-vk" data-preowned-vk="${item.id}">
-                  <span>В ВКонтакте</span>
+                <button type="button" class="btn btn-vk btn-full" data-preowned-vk="${item.id}">
+                  <span>Узнать наличие во ВКонтакте</span>
                 </button>
               </div>
             </article>
