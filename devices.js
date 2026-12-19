@@ -68,7 +68,7 @@
     const brandObj = getCurrentBrandObj();
     const lines = [];
 
-    lines.push(`Здравствуйте, ${SITE_CONFIG.brandName}! Интересует ремонт (${typeObj.id === "tablet" ? "планшет" : "смартфон"}), цена договорная:`);
+    lines.push(`Здравствуйте, Apple-Home! Интересует ремонт (${typeObj.id === "tablet" ? "планшет" : "смартфон"}), цена договорная:`);
     lines.push(`Тип устройства: ${typeObj.id === "tablet" ? "Планшет" : "Смартфон"}`);
     lines.push(`Бренд: ${brandObj.name}`);
 

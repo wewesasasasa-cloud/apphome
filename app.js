@@ -118,14 +118,14 @@
     const lines = [];
 
     if (state.mode === "other") {
-      lines.push(`Здравствуйте, ${SITE_CONFIG.brandName}! Интересует ремонт другой техники (не Apple), цена договорная:`);
+      lines.push("Здравствуйте, Apple-Home! Интересует ремонт другой техники (не Apple), цена договорная:");
       const device = state.otherDevice.trim() || "Не указано";
       const issue = state.otherIssue.trim() || "Нужна консультация и оценка ремонта";
       lines.push(`Устройство: ${device}`);
       lines.push(`Описание проблемы: ${issue}`);
     } else {
       const summary = calculateSummary();
-      lines.push(`Здравствуйте, ${SITE_CONFIG.brandName}! Хочу уточнить стоимость и записаться на ремонт:`);
+      lines.push("Здравствуйте, Apple-Home! Хочу уточнить стоимость и записаться на ремонт:");
       lines.push(`Модель: ${summary.modelName || "уточню в чате"}`);
 
       if (summary.items.length > 0) {
@@ -1132,7 +1132,7 @@
           const item = TRADEIN_CATALOG.items.find((i) => i.id === tgBtn.getAttribute("data-preowned-tg"));
           if (!item) return;
           const st = storageByItem[item.id] || item.storages[0];
-          openTelegram(`Здравствуйте, ${SITE_CONFIG.brandName}! Интересует проверенный ${item.name} (${st}). Подскажите наличие и актуальные варианты!`);
+          openTelegram(`Здравствуйте, Apple-Home! Интересует проверенный ${item.name} (${st}). Подскажите наличие и актуальные варианты!`);
           return;
         }
         const vkBtn = e.target.closest("[data-preowned-vk]");
@@ -1140,7 +1140,7 @@
           const item = TRADEIN_CATALOG.items.find((i) => i.id === vkBtn.getAttribute("data-preowned-vk"));
           if (!item) return;
           const st = storageByItem[item.id] || item.storages[0];
-          openVK(`Здравствуйте, ${SITE_CONFIG.brandName}! Интересует проверенный ${item.name} (${st}). Подскажите наличие и актуальные варианты!`);
+          openVK(`Здравствуйте, Apple-Home! Интересует проверенный ${item.name} (${st}). Подскажите наличие и актуальные варианты!`);
         }
       });
     }
@@ -1148,7 +1148,7 @@
     // Квиз оценки Trade-In / Выкуп
     function buildEvalMessage() {
       return [
-        `Здравствуйте, ${SITE_CONFIG.brandName}! Хочу узнать оценку устройства (Trade-In / выкуп):`,
+        "Здравствуйте, Apple-Home! Хочу узнать оценку устройства (Trade-In / выкуп):",
         `Модель: ${evalState.model}`,
         `Память: ${evalState.storage}`,
         `Состояние: ${evalState.condition}`,
