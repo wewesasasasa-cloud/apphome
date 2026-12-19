@@ -34,9 +34,9 @@ window.APPHOME_DATA = {
     yandexRating: "5,0",
     yandexReviewsSummary: "213 отзывов • 233 оценки на Яндекс Картах",
 
-    // Замените на реальные юзернеймы без символа @ и без https://
-    telegramUsername: "smartprice_service", // откроет https://t.me/smartprice_service?text=...
-    vkGroup: "smartprice_service",          // откроет https://vk.me/smartprice_service
+    // Реальные юзернеймы без символа @ и без https://
+    telegramUsername: "Arhezos",         // откроет https://t.me/Arhezos?text=...
+    vkGroup: "andrey_bbratishkin",       // откроет https://vk.me/andrey_bbratishkin
 
     // Пометка о запчастях и стоимости работы без детали
     partsNotice:
