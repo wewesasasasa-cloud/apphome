@@ -1,53 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <defs>
-    <!-- Deep glossy black backdrop -->
-    <linearGradient id="bgBlack" x1="0" y1="0" x2="0.85" y2="0.85">
-      <stop offset="0%" stop-color="#05070a" />
-      <stop offset="55%" stop-color="#0b1018" />
-      <stop offset="100%" stop-color="#17202e" />
+    <!-- Deep site navy backdrop (#0f1b2d to #0f3f8c) -->
+    <linearGradient id="bgNavy" x1="0" y1="0" x2="0.88" y2="0.88">
+      <stop offset="0%" stop-color="#0b1422" />
+      <stop offset="58%" stop-color="#0f1b2d" />
+      <stop offset="100%" stop-color="#142b52" />
     </linearGradient>
 
-    <!-- Vibrant cyan-turquoise sweeping wave -->
-    <linearGradient id="cyanWave" x1="0.15" y1="0.95" x2="0.95" y2="0.05">
-      <stop offset="0%" stop-color="#00d8f5" />
-      <stop offset="52%" stop-color="#00c4ee" />
-      <stop offset="100%" stop-color="#14e8ff" />
+    <!-- Crisp site royal blue sweeping wave (#1761d6 to bright blue accent) -->
+    <linearGradient id="blueWave" x1="0.12" y1="0.95" x2="0.95" y2="0.05">
+      <stop offset="0%" stop-color="#1761d6" />
+      <stop offset="52%" stop-color="#2573ec" />
+      <stop offset="100%" stop-color="#589bff" />
     </linearGradient>
 
-    <!-- Soft top sheen on cyan wave -->
-    <radialGradient id="cyanGlow" cx="0.72" cy="0.65" r="0.65">
-      <stop offset="0%" stop-color="#7ef7ff" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#00a8dd" stop-opacity="0" />
+    <!-- Soft ice-blue sheen (#eaf1ff) -->
+    <radialGradient id="blueGlow" cx="0.76" cy="0.62" r="0.65">
+      <stop offset="0%" stop-color="#eaf1ff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0f3f8c" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Reflection fade mask -->
+    <!-- Soft reflection fade -->
     <linearGradient id="reflFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
-      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.05" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="0%" stop-color="#eaf1ff" stop-opacity="0.32" />
+      <stop offset="70%" stop-color="#eaf1ff" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#eaf1ff" stop-opacity="0" />
     </linearGradient>
 
     <!-- Crisp text drop shadow -->
     <filter id="textShadow" x="-15%" y="-15%" width="130%" height="140%">
-      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#041826" flood-opacity="0.45" />
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0a1628" flood-opacity="0.52" />
     </filter>
   </defs>
 
-  <!-- Full-bleed background (clipped cleanly by container border-radius) -->
-  <rect width="256" height="256" fill="url(#bgBlack)" />
+  <!-- Full-bleed navy background -->
+  <rect width="256" height="256" fill="url(#bgNavy)" />
 
-  <!-- Sweeping diagonal cyan curve matching original logo -->
+  <!-- Sweeping diagonal royal blue curve -->
   <path
     d="M -10 248 C 28 192, 92 172, 138 124 C 166 94, 178 44, 206 -8 L 266 -8 L 266 266 L -10 266 Z"
-    fill="url(#cyanWave)"
+    fill="url(#blueWave)"
   />
   <path
     d="M -10 248 C 28 192, 92 172, 138 124 C 166 94, 178 44, 206 -8 L 266 -8 L 266 266 L -10 266 Z"
-    fill="url(#cyanGlow)"
+    fill="url(#blueGlow)"
   />
 
   <!-- Soft mirrored reflection below HOME -->
-  <g transform="translate(128, 176) scale(1, -0.78)" opacity="0.9">
+  <g transform="translate(128, 176) scale(1, -0.78)" opacity="0.92">
     <text
       x="0"
       y="0"
@@ -61,7 +61,7 @@
   </g>
 
   <!-- Subtle horizon line between HOME and reflection -->
-  <line x1="26" y1="174" x2="230" y2="174" stroke="#006e90" stroke-opacity="0.28" stroke-width="2" />
+  <line x1="26" y1="174" x2="230" y2="174" stroke="#0f3f8c" stroke-opacity="0.38" stroke-width="2" />
 
   <!-- Main stacked bold white typography -->
   <g filter="url(#textShadow)" fill="#ffffff" text-anchor="middle" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-weight="900">
